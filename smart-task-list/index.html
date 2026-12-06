@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <h1>My Task Manager</h1>
+      <p class="subtitle">Organize your day, one task at a time.</p>
+    </header>
+
+    <section class="task-card" aria-label="Task Manager">
+      <form id="form" class="task-form" novalidate>
+        <label class="sr-only" for="text">Task description</label>
+        <input
+          id="text"
+          type="text"
+          maxlength="200"
+          placeholder="What needs to be done?"
+          autocomplete="off"
+        >
+        <button type="submit" class="btn-add">Add Task</button>
+      </form>
+
+      <p id="message" class="status-message" role="status" aria-live="polite"></p>
+
+      <div class="list-header">
+        <h2 class="list-title">Your Tasks</h2>
+        <span id="task-count" class="task-badge">0 tasks</span>
+      </div>
+
+      <div id="empty-state" class="empty-state">
+        <svg
+          class="empty-icon"
+          viewBox="0 0 64 64"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <rect x="12" y="10" width="40" height="44" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="2.5"/>
+          <path d="M24 10V8C24 6.89543 24.8954 6 26 6H38C39.1046 6 40 6.89543 40 8V10" stroke="#6366F1" stroke-width="2.5"/>
+          <path d="M22 27L26 31L34 23" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="38" y1="27" x2="44" y2="27" stroke="#A5B4FC" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="22" y1="39" x2="44" y2="39" stroke="#A5B4FC" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <p class="empty-title">No tasks yet</p>
+        <p class="empty-subtitle">Add a task above to start organizing your day.</p>
+      </div>
+
+      <ul id="list" class="task-list" aria-label="Tasks"></ul>
+    </section>
+  </main>
+</body>
+</html>
